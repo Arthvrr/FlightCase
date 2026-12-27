@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FlightCase</title>
+  <meta name="description" content="Télécharge des vidéos YouTube pour les regarder hors ligne.">
+  <!-- Couleur de la barre de titre dans Safari et dans l'app du Dock, tenue à jour par theme.js -->
+  <meta name="theme-color" content="#ffffff">
+  <script src="flightcase/static/theme.js"></script>
+  <link rel="icon" href="flightcase/static/icon-64.png">
+  <link rel="apple-touch-icon" href="flightcase/static/icon-512.png">
+  <link rel="manifest" href="flightcase/static/manifest.webmanifest">
+  <link rel="stylesheet" href="flightcase/static/style.css">
+  <script src="flightcase/static/app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <img src="flightcase/static/icon-192.png" alt="" width="32" height="32">
+    <span class="brand">FlightCase</span>
+    <div class="segments small" id="theme" role="radiogroup" aria-label="Apparence">
+      <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Clair</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Sombre</span></label>
+    </div>
+  </header>
+
+  <main>
+    <h1>Télécharge une vidéo YouTube</h1>
+
+    <form id="search" novalidate>
+      <label class="sr" for="url">Lien YouTube</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" autofocus
+             placeholder="Colle un lien de vidéo ou de playlist" aria-describedby="message">
+      <button id="analyze">Analyser</button>
+    </form>
+    <p id="message" class="message" role="alert"></p>
+    <p id="setup" class="message" hidden>ffmpeg n’est pas installé, or il sert à assembler l’image et le son.
+      Dans le Terminal, lance <code>brew install ffmpeg</code>, puis recharge cette page.</p>
+
+    <section id="result" aria-label="Fichier à télécharger" hidden></section>
+
+    <section id="downloads" aria-labelledby="downloads-title" hidden>
+      <div class="head">
+        <h2 id="downloads-title">Téléchargements</h2>
+        <button class="link" id="clear" hidden>Vider la liste</button>
+      </div>
+      <ul id="jobs"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fichiers enregistrés dans <span id="folder">…</span></p>
+    <p>Pour tes propres vidéos, les contenus libres ou ceux dont tu as l’autorisation.</p>
+  </footer>
+  <div id="live" class="sr" aria-live="polite"></div>
+</body>
+</html>

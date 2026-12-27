@@ -1,2 +1,3 @@
-1. faire icone sur le Dock personnalisé avec py2app
-2. styliser un peu l'interface
+1. faire en sorte que l'app prenne moins de ressources
+2. faire icone sur le Dock personnalisé avec PyInstaller --> régler pb PyInstaller
+3. styliser un peu l'interface

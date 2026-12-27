@@ -6,7 +6,8 @@ import platform
 def convert_webm_to_mp4(webm_path, mp4_path):
     try:
         print(f"Conversion de {webm_path} en {mp4_path}...")
-        subprocess.run(["ffmpeg", "-i", webm_path, "-c:v", "libx264", "-c:a", "aac", "-strict", "experimental", mp4_path], check=True)
+        #subprocess.run(["ffmpeg", "-i", webm_path, "-c:v", "libx264", "-c:a", "aac", "-strict", "experimental", mp4_path], check=True)
+        subprocess.run(["cpulimit", "-l", "25", "--", "ffmpeg", "-i", webm_path, "-c:v", "libx264", "-preset", "veryslow", "-threads", "1", "-c:a", "aac", "-strict", "experimental", mp4_path],check=True)
         print("Conversion terminée avec succès !")
     except subprocess.CalledProcessError as e:
         print(f"Une erreur s'est produite lors de la conversion : {e}")
@@ -32,6 +33,7 @@ def download_youtube_video(url):
             "yt-dlp",
             "-f", "bestvideo[height<=1080]+bestaudio/best[height<=1080]",
             "--output", output_path,
+            "--limit-rate", "500K",
             url
         ]
         

@@ -1,25 +1,42 @@
 # FlightCase
 
-FlightCase est une application Python permettant de télécharger facilement des vidéos depuis YouTube pour les visionner hors ligne, idéal pour les trajets en avion ou toute situation sans connexion internet.
+Une page pour télécharger une vidéo YouTube et la regarder hors ligne, en avion ou ailleurs.
 
----
+## Installation, une seule fois
 
-## Fonctionnalités
+Il faut [Homebrew](https://brew.sh) et live-server. Dans ce dossier :
 
-- **Téléchargement de vidéos YouTube** : Télécharge des vidéos ou des playlists entières directement depuis YouTube.
-- **Interface simple** : Pas besoin d'être un expert en informatique pour l'utiliser, il suffit de coller l'URL de la vidéo ou de la playlist.
-- **Légère et rapide** : Conçu pour être efficace, même avec une connexion lente.
-- **Compatible avec différents formats** : Télécharge des vidéos dans des formats populaires comme MP4 ou MP3.
-- **Résolutions variées** : Télécharge des vidéos dans les résolutions suivantes : 720p, 1080p, 1440p, ou la meilleure qualité disponible.
+```bash
+node moteur.js
+```
 
----
+La commande installe yt-dlp et ffmpeg, puis branche `moteur.js` dans live-server (réglage `middleware` de `~/.live-server.json`). Tes autres projets ne sont pas touchés : le moteur ne répond que dans ce dossier. Si tu déplaces le projet, relance-la.
 
-## Scripts disponibles
+## Utilisation
 
-### 1. **Télécharger en MP4 (vidéo + audio)**
+```bash
+live-server
+```
 
-Ce script permet de télécharger les vidéos YouTube dans le meilleur format vidéo MP4 disponible, avec une résolution allant jusqu'à 720p, 1080p, 1440p ou la meilleure qualité possible (si disponible). L'audio et la vidéo sont téléchargés et combinés dans un fichier MP4.
+Colle un lien, choisis un format, clique sur la qualité voulue. Le fichier arrive dans `~/Downloads`, sans jamais en écraser un autre.
 
-### 2. **Télécharger en MP3 (audio uniquement)**
+- **Vidéo** : MP4, MKV, WebM, dans toutes les qualités proposées par YouTube
+- **Son** : MP3 (320, 192 ou 128 kb/s), M4A, Opus, FLAC, WAV
 
-Ce script permet de télécharger uniquement l'audio d'une vidéo YouTube, dans le meilleur format MP3 disponible. Il extrait l'audio et le convertit en MP3 avec la meilleure qualité possible.
+## Si YouTube refuse un téléchargement
+
+YouTube change souvent. Mets yt-dlp à jour :
+
+```bash
+brew upgrade yt-dlp
+```
+
+## Les fichiers
+
+- `index.html` : toute l'interface
+- `moteur.js` : le téléchargement, qu'une page web ne peut pas faire seule
+- `legacy/` : les anciennes versions. Ne relance pas les scripts `.py` à sa racine, ils peuvent effacer un `.webm` de ton dossier Téléchargements.
+
+Le moteur ne répond qu'à la page ouverte sur cet ordinateur.
+
+À utiliser pour tes propres vidéos, les contenus libres ou ceux dont tu as l'autorisation. Les conditions de YouTube interdisent en principe le téléchargement hors de ses propres outils.
